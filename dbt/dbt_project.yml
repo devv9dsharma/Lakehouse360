@@ -1,0 +1,9 @@
+name: lakehouse360
+version: '1.0.0'
+config-version: 2
+profile: lakehouse360
+model-paths: [models]
+test-paths: [tests]
+models:
+  lakehouse360:
+    +materialized: view

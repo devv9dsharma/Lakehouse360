@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: dim_customers
+    description: One row per customer and effective start, with exclusive valid_to.
+  - name: fact_orders
+    description: Latest version of each order line, attributed at sale time.
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: customer_valid_from
+        tests: [not_null]
+  - name: fact_returns
+    description: Latest version per return event, attributed at original sale time.
+    columns:
+      - name: return_id
+        tests: [unique, not_null]
+      - name: line_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: line_id
+      - name: customer_valid_from
+        tests: [not_null]
+  - name: daily_revenue
+    description: Pre-tax net revenue by sale or return activity day.
+    columns:
+      - name: day
+        tests: [unique, not_null]

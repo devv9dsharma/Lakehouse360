@@ -1,0 +1,138 @@
+{
+  "clean_copy_commands": [
+    "make setup",
+    "make test",
+    "make demo",
+    "make reproduce",
+    "make reproduce WORK=.work/small ORDERS=2 SEED=360 TRIALS=1",
+    "README manual ingestion and replay commands",
+    "make serve WORK=<before/after> PORT=<8772/8771>"
+  ],
+  "dbt_tests_on_correction": 12,
+  "environment": {
+    "browser": "Google Chrome 158.0.8127.37",
+    "machine": "arm64",
+    "macos": "26.4.1",
+    "macos_build": "25E253",
+    "python": "3.11.15"
+  },
+  "pytest_passed": 9,
+  "screenshots": {
+    "before-sales.png": "c8beed168f0050b9978293db0531d179c639452e42507c9d37d6c3fbceaf3914",
+    "correction-returns.png": "640f9d54d02e65984be5e9d78c34aafad2acf4eeb6d179206fe0fdb66fbf617c",
+    "correction-sales.png": "c355c9f00c1cb001237462bf4f8c138be2bb638fa01454ae0f607fda3b48e39a"
+  },
+  "smoke": {
+    "affected": {
+      "activity_days": 2,
+      "order_lines": 1,
+      "return_events": 1
+    },
+    "column_order": [
+      "day",
+      "gross_cents",
+      "discount_cents",
+      "tax_cents",
+      "refund_cents",
+      "tax_refund_cents",
+      "order_lines",
+      "return_events",
+      "net_cents"
+    ],
+    "daily_after": [
+      [
+        "2025-01-10",
+        9000,
+        800,
+        656,
+        0,
+        0,
+        2,
+        0,
+        8200
+      ],
+      [
+        "2025-01-15",
+        0,
+        0,
+        0,
+        1700,
+        136,
+        0,
+        1,
+        -1700
+      ]
+    ],
+    "daily_before": [
+      [
+        "2025-01-10",
+        9000,
+        500,
+        680,
+        0,
+        0,
+        2,
+        0,
+        8500
+      ],
+      [
+        "2025-01-15",
+        0,
+        0,
+        0,
+        1800,
+        144,
+        0,
+        1,
+        -1800
+      ]
+    ],
+    "http": {
+      "corrected_order": {
+        "batch_id": "2025-02-08-correction",
+        "customer_batch_id": "2025-02-08-correction",
+        "customer_id": "C1",
+        "customer_valid_from": "2025-01-08",
+        "customer_version": 1,
+        "discount_cents": 800,
+        "gross_cents": 6000,
+        "line_id": "L000001",
+        "quantity": 3,
+        "sale_cents": 5200,
+        "segment": "Plus",
+        "sold_on": "2025-01-10",
+        "source_sha256": "e4674e3b1d2d44e97b80e62360bd5cc54e82002b9e45f87086bd6184e51b279b",
+        "tax_cents": 416,
+        "unit_cents": 2000,
+        "version": 2
+      },
+      "corrected_return": {
+        "batch_id": "2025-02-08-correction",
+        "customer_batch_id": "2025-02-08-correction",
+        "customer_id": "C1",
+        "customer_valid_from": "2025-01-08",
+        "customer_version": 1,
+        "line_id": "L000001",
+        "order_batch_id": "2025-02-08-correction",
+        "order_version": 2,
+        "quantity": 1,
+        "refund_cents": 1700,
+        "return_id": "R000001",
+        "returned_on": "2025-01-15",
+        "segment": "Plus",
+        "source_sha256": "e4674e3b1d2d44e97b80e62360bd5cc54e82002b9e45f87086bd6184e51b279b",
+        "tax_refund_cents": 136,
+        "version": 2
+      },
+      "daily_verified": true,
+      "malformed_date_status": 400,
+      "missing_day_status": 404
+    },
+    "identical_manual_snapshot_sha256": "2dbfb090f0a1faf47f2810480e6fa35aab1d4525eec37f44c6460faaf32c54c3",
+    "replay": {
+      "dbt_tests": 0,
+      "new_batches": [],
+      "status": "replay"
+    }
+  }
+}

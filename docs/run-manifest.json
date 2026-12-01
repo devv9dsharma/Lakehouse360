@@ -1,0 +1,704 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "lakehouse.evaluate",
+    "--out",
+    ".work",
+    "--orders",
+    "12000",
+    "--seed",
+    "360",
+    "--trials",
+    "3"
+  ],
+  "configuration": {
+    "dbt_threads": 1,
+    "duckdb_memory_limit": "512MB",
+    "duckdb_threads": 1,
+    "orders": 12000,
+    "seed": 360,
+    "trials": 3
+  },
+  "dependencies": [
+    "agate==1.9.1",
+    "annotated-types==0.8.0",
+    "attrs==26.1.0",
+    "babel==2.19.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "click==8.5.1",
+    "colorama==0.4.6",
+    "daff==1.4.2",
+    "dbt-adapters==1.24.6",
+    "dbt-common==1.39.0",
+    "dbt-core==1.10.20",
+    "dbt-duckdb==1.10.1",
+    "dbt-extractor==0.6.0",
+    "dbt-protos==1.0.615",
+    "dbt-semantic-interfaces==0.9.0",
+    "deepdiff==8.6.2",
+    "duckdb==1.4.4",
+    "idna==3.20",
+    "importlib_metadata==8.9.0",
+    "iniconfig==2.3.1",
+    "isodate==0.7.2",
+    "Jinja2==3.1.6",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "leather==0.4.1",
+    "MarkupSafe==3.0.4",
+    "mashumaro==3.14",
+    "more-itertools==10.8.0",
+    "msgpack==1.2.4",
+    "networkx==3.6.1",
+    "opentelemetry-api==1.45.2",
+    "orderly-set==5.5.0",
+    "packaging==26.4",
+    "parsedatetime==2.6",
+    "pathspec==0.12.1",
+    "pluggy==1.7.0",
+    "protobuf==6.33.6",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "Pygments==2.21.0",
+    "pytest==8.4.2",
+    "python-dateutil==2.9.0.post0",
+    "python-slugify==9.2.0",
+    "pytimeparse==1.1.10",
+    "pytz==2026.6",
+    "PyYAML==6.0.4",
+    "referencing==0.37.0",
+    "requests==2.34.2",
+    "rpds-py==2026.9.1",
+    "six==1.17.0",
+    "snowplow-tracker==1.1.0",
+    "sqlparse==0.5.4",
+    "text-unidecode==1.3",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "urllib3==2.8.0",
+    "zipp==4.1.2"
+  ],
+  "inputs": [
+    {
+      "arrived_on": "2025-02-01",
+      "id": "2025-02-01-initial",
+      "rows": {
+        "customers": 502,
+        "orders": 12000,
+        "returns": 1715
+      },
+      "sha256": "6f1f222eadc0f40c0092929c831e9de21f7a603dbb1fbac243c86082f40ebd97"
+    },
+    {
+      "arrived_on": "2025-02-08",
+      "id": "2025-02-08-correction",
+      "rows": {
+        "customers": 1,
+        "orders": 1,
+        "returns": 1
+      },
+      "sha256": "e4674e3b1d2d44e97b80e62360bd5cc54e82002b9e45f87086bd6184e51b279b"
+    }
+  ],
+  "measurement": {
+    "disk": "sum of regular file lengths below one warehouse immediately before atomic publish",
+    "limits": [
+      "synthetic data",
+      "OS file cache not flushed",
+      "paired modes alternate order",
+      "workspace samples exclude virtualenv, input copies and evaluation orchestration"
+    ],
+    "rss": "getrusage ru_maxrss for the build CLI and its dbt child; their summed peaks bound concurrent RSS",
+    "wall": "fresh CLI process at each measurement, includes dbt startup and publication"
+  },
+  "oracle": {
+    "after": {
+      "daily_revenue": {
+        "rows": 32,
+        "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+      },
+      "dim_customers": {
+        "rows": 503,
+        "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+      },
+      "fact_orders": {
+        "rows": 12000,
+        "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+      },
+      "fact_returns": {
+        "rows": 1715,
+        "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+      }
+    },
+    "before": {
+      "daily_revenue": {
+        "rows": 32,
+        "sha256": "3c36f80fedb4c6b07f357a119b0556deb68dca554cfc3e122eeb15a51476cd0c"
+      },
+      "dim_customers": {
+        "rows": 502,
+        "sha256": "369a8227b44bdce3a072b23f281fef1013813f3ffade46ba44d9536218f5d42a"
+      },
+      "fact_orders": {
+        "rows": 12000,
+        "sha256": "470fffa676d2099a6996861039d9febd02f33efe105fd10dca2f5044471c2af2"
+      },
+      "fact_returns": {
+        "rows": 1715,
+        "sha256": "3e27ca66fdcaa77dc6791b82e699e59464953966018fafa4bfa33391c592b6d7"
+      }
+    },
+    "comparison": "all rows, exact cents",
+    "implementation": "lakehouse/oracle.py"
+  },
+  "platform": {
+    "arch": "arm64",
+    "cpu": "arm",
+    "os": "26.4.1",
+    "python": "3.11.15"
+  },
+  "results": {
+    "blank_full_refresh": {
+      "report": {
+        "affected_by_pending_batches": {
+          "activity_days": 32,
+          "order_lines": 12000,
+          "return_events": 1715
+        },
+        "dbt_model_seconds": {
+          "changed_orders": 0.016469955444335938,
+          "changed_returns": 0.017370223999023438,
+          "daily_revenue": 0.025792837142944336,
+          "dim_customers": 0.025235891342163086,
+          "fact_orders": 0.04665112495422363,
+          "fact_returns": 0.013665914535522461,
+          "stg_customers": 0.03296613693237305,
+          "stg_orders": 0.015659093856811523,
+          "stg_returns": 0.014499902725219727
+        },
+        "dbt_tests": 12,
+        "generated_bytes_before_publish": 6740443,
+        "mode": "full-refresh",
+        "new_batches": [
+          "2025-02-01-initial",
+          "2025-02-08-correction"
+        ],
+        "rows": {
+          "daily_revenue": 32,
+          "dim_customers": 503,
+          "fact_orders": 12000,
+          "fact_returns": 1715
+        },
+        "rss_bytes": {
+          "cli": 113770496,
+          "largest_child": 182304768
+        },
+        "status": "published"
+      },
+      "wall_seconds": 2.2243
+    },
+    "clean_repeat_equal": true,
+    "full_refresh_equal": true,
+    "initial": {
+      "report": {
+        "affected_by_pending_batches": {
+          "activity_days": 32,
+          "order_lines": 12000,
+          "return_events": 1715
+        },
+        "dbt_model_seconds": {
+          "changed_orders": 0.014022111892700195,
+          "changed_returns": 0.016998767852783203,
+          "daily_revenue": 0.012826204299926758,
+          "dim_customers": 0.02416682243347168,
+          "fact_orders": 0.04679083824157715,
+          "fact_returns": 0.013607025146484375,
+          "stg_customers": 0.03148984909057617,
+          "stg_orders": 0.014252901077270508,
+          "stg_returns": 0.013628959655761719
+        },
+        "dbt_tests": 12,
+        "generated_bytes_before_publish": 6739701,
+        "mode": "incremental",
+        "new_batches": [
+          "2025-02-01-initial"
+        ],
+        "rows": {
+          "daily_revenue": 32,
+          "dim_customers": 502,
+          "fact_orders": 12000,
+          "fact_returns": 1715
+        },
+        "rss_bytes": {
+          "cli": 113573888,
+          "largest_child": 182272000
+        },
+        "status": "published"
+      },
+      "wall_seconds": 2.1488
+    },
+    "paired_trials": [
+      {
+        "full-refresh": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.017175912857055664,
+              "changed_returns": 0.0173797607421875,
+              "daily_revenue": 0.027583837509155273,
+              "dim_customers": 0.031158924102783203,
+              "fact_orders": 0.060520172119140625,
+              "fact_returns": 0.026329994201660156,
+              "stg_customers": 0.03680896759033203,
+              "stg_orders": 0.017715930938720703,
+              "stg_returns": 0.017821073532104492
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12011858,
+            "mode": "full-refresh",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85458944,
+              "largest_child": 181993472
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.1192
+        },
+        "incremental": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.018965721130371094,
+              "changed_returns": 0.01797795295715332,
+              "daily_revenue": 0.031183242797851562,
+              "dim_customers": 0.033129215240478516,
+              "fact_orders": 0.05103111267089844,
+              "fact_returns": 0.026867151260375977,
+              "stg_customers": 0.03640341758728027,
+              "stg_orders": 0.017670154571533203,
+              "stg_returns": 0.017303943634033203
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12010686,
+            "mode": "incremental",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85999616,
+              "largest_child": 212631552
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.1455
+        },
+        "sequence": [
+          "incremental",
+          "full-refresh"
+        ]
+      },
+      {
+        "full-refresh": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.017169952392578125,
+              "changed_returns": 0.0161898136138916,
+              "daily_revenue": 0.03140687942504883,
+              "dim_customers": 0.03095412254333496,
+              "fact_orders": 0.06186795234680176,
+              "fact_returns": 0.030422210693359375,
+              "stg_customers": 0.0365140438079834,
+              "stg_orders": 0.016562223434448242,
+              "stg_returns": 0.015653133392333984
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12011869,
+            "mode": "full-refresh",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85540864,
+              "largest_child": 182976512
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.1369
+        },
+        "incremental": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.017592191696166992,
+              "changed_returns": 0.016598939895629883,
+              "daily_revenue": 0.029922008514404297,
+              "dim_customers": 0.033393144607543945,
+              "fact_orders": 0.048979997634887695,
+              "fact_returns": 0.028094053268432617,
+              "stg_customers": 0.03649091720581055,
+              "stg_orders": 0.01762676239013672,
+              "stg_returns": 0.018060922622680664
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12010680,
+            "mode": "incremental",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85655552,
+              "largest_child": 213041152
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.1459
+        },
+        "sequence": [
+          "full-refresh",
+          "incremental"
+        ]
+      },
+      {
+        "full-refresh": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.01673412322998047,
+              "changed_returns": 0.015779972076416016,
+              "daily_revenue": 0.03348398208618164,
+              "dim_customers": 0.030843019485473633,
+              "fact_orders": 0.07022500038146973,
+              "fact_returns": 0.041587114334106445,
+              "stg_customers": 0.03462696075439453,
+              "stg_orders": 0.01662898063659668,
+              "stg_returns": 0.015583992004394531
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12011880,
+            "mode": "full-refresh",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85491712,
+              "largest_child": 182386688
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.2447
+        },
+        "incremental": {
+          "outputs": {
+            "daily_revenue": {
+              "rows": 32,
+              "sha256": "5f3853a1b37c728af70c0c18ba0254b1d746e313ee4aa007c3264cf1691f1fe5"
+            },
+            "dim_customers": {
+              "rows": 503,
+              "sha256": "92cdd245fb06f5376439de09c49be39e2434c7b47c1d96d950943b9b83a09993"
+            },
+            "fact_orders": {
+              "rows": 12000,
+              "sha256": "aa6b8b58831a2cf96d6bb817c1e72d502979520c671ee5d593961ec1e9b6b586"
+            },
+            "fact_returns": {
+              "rows": 1715,
+              "sha256": "c2b4dff3c773a33f3ef8804b78d33b1b6760e3347455e91d840dd63ca2b817be"
+            }
+          },
+          "report": {
+            "affected_by_pending_batches": {
+              "activity_days": 2,
+              "order_lines": 1,
+              "return_events": 1
+            },
+            "dbt_model_seconds": {
+              "changed_orders": 0.018249988555908203,
+              "changed_returns": 0.01706218719482422,
+              "daily_revenue": 0.03045177459716797,
+              "dim_customers": 0.03168988227844238,
+              "fact_orders": 0.052288055419921875,
+              "fact_returns": 0.033779144287109375,
+              "stg_customers": 0.03629612922668457,
+              "stg_orders": 0.016955137252807617,
+              "stg_returns": 0.01829695701599121
+            },
+            "dbt_tests": 12,
+            "generated_bytes_before_publish": 12010685,
+            "mode": "incremental",
+            "new_batches": [
+              "2025-02-08-correction"
+            ],
+            "rows": {
+              "daily_revenue": 32,
+              "dim_customers": 503,
+              "fact_orders": 12000,
+              "fact_returns": 1715
+            },
+            "rss_bytes": {
+              "cli": 85606400,
+              "largest_child": 213139456
+            },
+            "status": "published"
+          },
+          "wall_seconds": 2.142
+        },
+        "sequence": [
+          "incremental",
+          "full-refresh"
+        ]
+      }
+    ],
+    "repeat_correction": {
+      "report": {
+        "affected_by_pending_batches": {
+          "activity_days": 2,
+          "order_lines": 1,
+          "return_events": 1
+        },
+        "dbt_model_seconds": {
+          "changed_orders": 0.018657207489013672,
+          "changed_returns": 0.017899036407470703,
+          "daily_revenue": 0.03156471252441406,
+          "dim_customers": 0.03286099433898926,
+          "fact_orders": 0.05197405815124512,
+          "fact_returns": 0.03109121322631836,
+          "stg_customers": 0.036254167556762695,
+          "stg_orders": 0.016535043716430664,
+          "stg_returns": 0.016277074813842773
+        },
+        "dbt_tests": 12,
+        "generated_bytes_before_publish": 12010291,
+        "mode": "incremental",
+        "new_batches": [
+          "2025-02-08-correction"
+        ],
+        "rows": {
+          "daily_revenue": 32,
+          "dim_customers": 503,
+          "fact_orders": 12000,
+          "fact_returns": 1715
+        },
+        "rss_bytes": {
+          "cli": 85655552,
+          "largest_child": 213221376
+        },
+        "status": "published"
+      },
+      "wall_seconds": 2.2045
+    },
+    "repeat_initial": {
+      "report": {
+        "affected_by_pending_batches": {
+          "activity_days": 32,
+          "order_lines": 12000,
+          "return_events": 1715
+        },
+        "dbt_model_seconds": {
+          "changed_orders": 0.015299081802368164,
+          "changed_returns": 0.021545886993408203,
+          "daily_revenue": 0.016362905502319336,
+          "dim_customers": 0.02837085723876953,
+          "fact_orders": 0.04600238800048828,
+          "fact_returns": 0.013721942901611328,
+          "stg_customers": 0.03617715835571289,
+          "stg_orders": 0.01695394515991211,
+          "stg_returns": 0.015963077545166016
+        },
+        "dbt_tests": 12,
+        "generated_bytes_before_publish": 6740037,
+        "mode": "incremental",
+        "new_batches": [
+          "2025-02-01-initial"
+        ],
+        "rows": {
+          "daily_revenue": 32,
+          "dim_customers": 502,
+          "fact_orders": 12000,
+          "fact_returns": 1715
+        },
+        "rss_bytes": {
+          "cli": 116228096,
+          "largest_child": 181665792
+        },
+        "status": "published"
+      },
+      "wall_seconds": 2.2936
+    },
+    "replay": {
+      "report": {
+        "dbt_tests": 0,
+        "new_batches": [],
+        "rss_bytes": {
+          "cli": 63225856,
+          "largest_child": 0
+        },
+        "status": "replay"
+      },
+      "wall_seconds": 0.1146
+    },
+    "summary": {
+      "days_changed_in_kpi": [
+        "2025-01-10",
+        "2025-01-15"
+      ],
+      "evaluator_peak_rss_bytes": 84672512,
+      "max_build_cli_plus_child_rss_upper_bound_bytes": 298876928,
+      "max_sampled_workspace_bytes": 12011880,
+      "net_cents_after": 139186126,
+      "net_cents_before": 139186326,
+      "wall_median_seconds": {
+        "full-refresh": 2.1369,
+        "incremental": 2.1455
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_sha256": "59815d2d443e22b3f24f54ef6657da4cf0535d7ea46fb7789ada14b00a0874cb"
+}
